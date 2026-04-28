@@ -1,0 +1,193 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  brands    Brand[]
+  projects  BlogProject[]
+}
+
+model Brand {
+  id          String   @id @default(uuid())
+  userId      String
+  name        String
+  websiteUrl  String?
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  brandPack   BrandPack?
+  projects    BlogProject[]
+}
+
+model BrandPack {
+  id               String   @id @default(uuid())
+  brandId          String   @unique
+  overview         String?
+  audienceProfiles String?
+  voiceTone        String?
+  seoRules         String?
+  approvedClaims   String?
+  restrictedClaims String?
+  safetyRules      String?
+  ctaRules         String?
+  bannedWords      String?
+  preferredWords   String?
+  examples         String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  brand            Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+}
+
+model BlogProject {
+  id               String   @id @default(uuid())
+  userId           String
+  brandId          String?
+  title            String
+  topic            String?
+  primaryKeyword   String?
+  secondaryKeywords String?
+  targetAudience   String?
+  targetLocation   String?
+  articleType      String?
+  desiredWordCount Int?
+  conversionGoal   String?
+  ctaGoal          String?
+  userThoughts     String?
+  includeNotes     String?
+  avoidNotes       String?
+  status           String   @default("draft") // draft, context_added, serp_analysed, brief_generated, brief_approved, article_generated, quality_checked, ready_to_publish, archived
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user             User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  brand            Brand?          @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  serpResearch     SERPResearch[]
+  competitorPages  CompetitorPage[]
+  briefs           ContentBrief[]
+  drafts           ArticleDraft[]
+}
+
+model SERPResearch {
+  id             String   @id @default(uuid())
+  projectId      String
+  keyword        String
+  location       String?
+  device         String?
+  language       String?
+  searchDate     DateTime?
+  searchEngine   String?
+  incognito      Boolean?
+  screenshotUrls String? // JSON string
+  aiAnalysis     String? // JSON strong
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  project        BlogProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model CompetitorPage {
+  id             String   @id @default(uuid())
+  projectId      String
+  url            String
+  rankPosition   Int?
+  screenshotUrl  String?
+  titleTag       String?
+  metaDescription String?
+  h1             String?
+  headings       String? // JSON string
+  bodyText       String?
+  faqQuestions   String? // JSON string
+  ctaText        String? // JSON string
+  wordCount      Int?
+  schemaMarkup   String?
+  author         String?
+  lastUpdated    DateTime?
+  internalLinks  String? // JSON string
+  externalLinks  String? // JSON string
+  imageAltTexts  String? // JSON string
+  aiAnalysis     String? // JSON string
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  project        BlogProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model ContentBrief {
+  id                     String   @id @default(uuid())
+  projectId              String
+  titleOptions           String? // JSON string
+  seoTitleOptions        String? // JSON string
+  metaDescriptionOptions String? // JSON string
+  slug                   String?
+  h1                     String?
+  outline                String? // JSON string
+  sectionInstructions    String? // JSON string
+  faqQuestions          String? // JSON string
+  internalLinks          String? // JSON string
+  externalSources        String? // JSON string
+  ctaPlan                String? // JSON string
+  safetyNotes            String?
+  originalityNotes       String?
+  status                 String   @default("draft")
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  project                BlogProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  drafts                 ArticleDraft[]
+}
+
+model ArticleDraft {
+  id             String   @id @default(uuid())
+  projectId      String
+  briefId        String?
+  version        Int      @default(1)
+  title          String?
+  seoTitle       String?
+  metaDescription String?
+  slug           String?
+  excerpt        String?
+  markdownContent String?
+  htmlContent    String?
+  faqSchema      String? // JSON string
+  articleSchema  String? // JSON string
+  editorNotes    String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  project        BlogProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  brief          ContentBrief? @relation(fields: [briefId], references: [id], onDelete: SetNull)
+  qualityChecks  QualityCheck[]
+}
+
+model QualityCheck {
+  id                  String   @id @default(uuid())
+  articleDraftId      String
+  seoScore            Int?
+  brandScore          Int?
+  originalityScore    Int?
+  usefulnessScore     Int?
+  safetyScore         Int?
+  cannibalisationScore Int?
+  issues              String? // JSON string
+  recommendations     String? // JSON string
+  passed              Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  draft               ArticleDraft @relation(fields: [articleDraftId], references: [id], onDelete: Cascade)
+}
