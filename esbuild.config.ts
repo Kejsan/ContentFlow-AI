@@ -12,6 +12,8 @@ esbuild.build({
     'fsevents', 
     'dotenv',
     '@prisma/client',
+    'better-sqlite3',
+    '@prisma/adapter-better-sqlite3',
     'cors'
   ],
 }).catch(() => process.exit(1));

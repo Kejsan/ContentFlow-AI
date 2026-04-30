@@ -9,6 +9,8 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: process.env["DATABASE_URL"] || "file:./dev.db",
+    url: (process.env["DATABASE_URL"]?.startsWith('file:') || process.env["DATABASE_URL"]?.startsWith('postgres:')) 
+      ? process.env["DATABASE_URL"] 
+      : `file:${process.env["DATABASE_URL"] || './dev.db'}`,
   },
 });

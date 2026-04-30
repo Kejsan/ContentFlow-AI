@@ -2,7 +2,8 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {
@@ -10,13 +11,14 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  brands    Brand[]
-  projects  BlogProject[]
+  id             String        @id @default(uuid())
+  email          String        @unique
+  name           String?
+  preferredModel String?       @default("gemini-3.1-pro-preview")
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  brands         Brand[]
+  projects       BlogProject[]
 }
 
 model Brand {

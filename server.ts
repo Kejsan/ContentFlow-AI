@@ -3,6 +3,8 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import Database from 'better-sqlite3';
+import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
 import { PrismaClient } from '@prisma/client';
 import { GoogleGenAI, Type } from '@google/genai';
 
@@ -34,10 +36,8 @@ async function startServer() {
     // Set environment variable explicitly for Prisma
     process.env.DATABASE_URL = databaseUrl;
 
-    const prisma = new PrismaClient({
-      // @ts-ignore - Prisma 7 might have strict typing but we need this for bundled environments
-      datasourceUrl: databaseUrl
-    } as any);
+    const adapter = new PrismaBetterSqlite3({ url: databaseUrl });
+    const prisma = new PrismaClient({ adapter } as any);
     let defaultUserId = "dummy-user-id";
 
     // Non-blocking database check
@@ -67,6 +67,43 @@ async function startServer() {
       next();
     });
 
+    app.get('/api/user/preferences', async (req, res) => {
+      try {
+        const user = await prisma.user.findUnique({ where: { id: defaultUserId } });
+        res.json({ 
+          preferredModel: user?.preferredModel,
+          user: { name: user?.name, email: user?.email }
+        });
+      } catch(err) { res.status(500).json({error: String(err)}) }
+    });
+
+    app.put('/api/user/preferences', async (req, res) => {
+      try {
+        const { preferredModel, name } = req.body;
+        const user = await prisma.user.update({
+          where: { id: defaultUserId },
+          data: { preferredModel, name }
+        });
+        res.json({ 
+          preferredModel: user.preferredModel,
+          user: { name: user.name, email: user.email }
+        });
+      } catch(err) { res.status(500).json({error: String(err)}) }
+    });
+
+    const getPreferredModel = async () => {
+      try {
+        const user = await prisma.user.findUnique({ where: { id: defaultUserId } });
+        let model = user?.preferredModel || "gemini-3.1-pro-preview";
+        if (model.startsWith('gemma') && !model.startsWith('models/')) {
+          model = `models/${model}`;
+        }
+        return model;
+      } catch (e) {
+        return "gemini-3.1-pro-preview";
+      }
+    };
+
     // Health check
     app.get('/api/health', (req, res) => {
       res.json({ 
@@ -79,9 +116,46 @@ async function startServer() {
     // API routes
     app.get('/api/brands', async (req, res) => {
       try {
-        const brands = await prisma.brand.findMany({ include: { brandPack: true } });
+        const brands = await prisma.brand.findMany({ 
+          where: { userId: defaultUserId },
+          include: { brandPack: true } 
+        });
         res.json(brands);
       } catch(err) { res.status(500).json({error: String(err)}) }
+    });
+
+    app.post('/api/brands', async (req, res) => {
+      try {
+        const { name, websiteUrl, description } = req.body;
+        const brand = await prisma.brand.create({
+          data: {
+            userId: defaultUserId,
+            name,
+            websiteUrl,
+            description,
+            brandPack: {
+              create: {} // Create an empty brand pack by default
+            }
+          }
+        });
+        res.json(brand);
+      } catch(err) { res.status(500).json({error: String(err)}) }
+    });
+
+    app.put('/api/brands/:id/pack', async (req, res) => {
+      try {
+        const { voiceTone, audienceProfiles, bannedWords, preferredWords, seoRules } = req.body;
+        const brandId = req.params.id;
+        const pack = await prisma.brandPack.upsert({
+          where: { brandId: brandId },
+          update: { voiceTone, audienceProfiles, bannedWords, preferredWords, seoRules },
+          create: { brandId, voiceTone, audienceProfiles, bannedWords, preferredWords, seoRules }
+        });
+        res.json(pack);
+      } catch(err) {
+        console.error(err);
+        res.status(500).json({error: String(err)});
+      }
     });
 
   app.get('/api/projects', async (req, res) => {
@@ -95,10 +169,11 @@ async function startServer() {
 
   app.post('/api/projects', async (req, res) => {
     try {
-      const { title, topic, primaryKeyword, secondaryKeywords, targetAudience, articleType } = req.body;
+      const { title, topic, primaryKeyword, secondaryKeywords, targetAudience, articleType, brandId } = req.body;
       const project = await prisma.blogProject.create({
         data: {
           userId: defaultUserId,
+          brandId,
           title,
           topic,
           primaryKeyword,
@@ -135,18 +210,34 @@ async function startServer() {
 
   app.post('/api/projects/:id/analyze-serp', async (req, res) => {
     try {
-      const { images } = req.body; // Array of base64 strings
-      const project = await prisma.blogProject.findUnique({ where: { id: req.params.id } });
+      const { images } = req.body; // Array of base64 strings or URLs
+      const project = await prisma.blogProject.findUnique({ where: { id: req.params.id }, include: { serpResearch: true } });
       if(!project) return res.status(404).json({error: "Not found"});
       
       const parts: any[] = [];
-      images.forEach((img: string) => {
-         const mimeType = img.match(/data:(.*?);base64,/)?.[1] || "image/png";
-         const data = img.replace(/^data:image\/\w+;base64,/, "");
-         parts.push({
-           inlineData: { mimeType, data }
-         });
-      });
+      const serp = project.serpResearch?.[0];
+      const dbUrls = serp && serp.screenshotUrls ? JSON.parse(serp.screenshotUrls) : [];
+      const urlsToProcess = (images && images.length > 0) ? images : dbUrls;
+
+      for (const url of urlsToProcess) {
+         try {
+           if (url.startsWith('data:image')) {
+             const mimeType = url.match(/data:(.*?);base64,/)?.[1] || "image/png";
+             const data = url.replace(/^data:image\/\w+;base64,/, "");
+             parts.push({ inlineData: { mimeType, data } });
+           } else {
+             const imageRes = await fetch(url);
+             const arrayBuffer = await imageRes.arrayBuffer();
+             const buffer = Buffer.from(arrayBuffer);
+             const mimeType = imageRes.headers.get("content-type") || "image/jpeg";
+             parts.push({
+               inlineData: { mimeType, data: buffer.toString("base64") }
+             });
+           }
+         } catch(e) {
+           console.error("Failed to process screenshot", e);
+         }
+      }
       
       parts.push({
          text: `Analyze these SERP (Search Engine Results Page) screenshots for the keyword "${project.primaryKeyword}". 
@@ -157,8 +248,9 @@ async function startServer() {
          - opportunities: (What is missing that we can provide?)`
       });
 
+      const model = await getPreferredModel();
       const response = await ai.models.generateContent({
-        model: "gemini-3.1-pro-preview",
+        model,
         contents: { parts },
         config: {
            responseMimeType: "application/json",
@@ -199,15 +291,76 @@ async function startServer() {
     }
   });
 
+  app.post('/api/projects/:id/competitors', async (req, res) => {
+    try {
+      const { url, titleTag, metaDescription, h1, headings, wordCount, rankPosition } = req.body;
+      const competitor = await prisma.competitorPage.create({
+        data: {
+          projectId: req.params.id,
+          url,
+          titleTag,
+          metaDescription,
+          h1,
+          headings: headings || null,
+          wordCount: parseInt(wordCount) || 0,
+          rankPosition: parseInt(rankPosition) || 0
+        }
+      });
+      res.json(competitor);
+    } catch(err) { res.status(500).json({error: String(err)}) }
+  });
+
+  app.post('/api/projects/:id/screenshots', async (req, res) => {
+    try {
+      const { screenshotUrl } = req.body;
+      const serp = await prisma.sERPResearch.findFirst({
+        where: { projectId: req.params.id },
+        orderBy: { createdAt: 'desc' }
+      });
+
+      if (serp) {
+        const currentUrls = JSON.parse(serp.screenshotUrls || "[]");
+        currentUrls.push(screenshotUrl);
+        const updated = await prisma.sERPResearch.update({
+          where: { id: serp.id },
+          data: { screenshotUrls: JSON.stringify(currentUrls) }
+        });
+        res.json(updated);
+      } else {
+        const project = await prisma.blogProject.findUnique({ where: { id: req.params.id } });
+        const newSerp = await prisma.sERPResearch.create({
+          data: {
+            projectId: req.params.id,
+            keyword: project?.primaryKeyword || "Unknown",
+            screenshotUrls: JSON.stringify([screenshotUrl])
+          }
+        });
+        res.json(newSerp);
+      }
+    } catch(err) { res.status(500).json({error: String(err)}) }
+  });
+
   app.post('/api/projects/:id/brief', async (req, res) => {
     try {
       const project = await prisma.blogProject.findUnique({ 
          where: { id: req.params.id },
-         include: { serpResearch: true, competitorPages: true }
+         include: { serpResearch: true, competitorPages: true, brand: { include: { brandPack: true } } }
       });
       if (!project) return res.status(404).json({error: "Not found"});
       
       const serpContext = project.serpResearch?.[0]?.aiAnalysis || "{}";
+      
+      let brandContext = "";
+      if (project.brand?.brandPack) {
+         brandContext = `
+      Brand Strategy Context:
+      - Voice & Tone: ${project.brand.brandPack.voiceTone || 'None specified'}
+      - Audience: ${project.brand.brandPack.audienceProfiles || 'None specified'}
+      - Banned Words to Avoid: ${project.brand.brandPack.bannedWords || 'None specified'}
+      - Preferred Terminology: ${project.brand.brandPack.preferredWords || 'None specified'}
+      - SEO Rules: ${project.brand.brandPack.seoRules || 'None specified'}
+         `;
+      }
 
       const prompt = `You are an expert SEO Content Strategist. Create a detailed content brief for the following project:
       Topic: ${project.topic}
@@ -217,11 +370,13 @@ async function startServer() {
       User Thoughts/Direction: ${project.userThoughts}
       Must Include: ${project.includeNotes}
       SERP Analysis Context: ${serpContext}
+      ${brandContext}
 
       Create a structured brief using the required JSON schema.`;
 
+      const model = await getPreferredModel();
       const response = await ai.models.generateContent({
-        model: "gemini-3.1-pro-preview",
+        model,
         contents: prompt,
         config: {
            responseMimeType: "application/json",
@@ -282,11 +437,23 @@ async function startServer() {
     try {
       const project = await prisma.blogProject.findUnique({ 
          where: { id: req.params.id },
-         include: { briefs: { orderBy: { createdAt: 'desc' }, take: 1 } }
+         include: { briefs: { orderBy: { createdAt: 'desc' }, take: 1 }, brand: { include: { brandPack: true } } }
       });
       if (!project || !project.briefs.length) return res.status(404).json({error: "Not found or no brief"});
       
       const brief = project.briefs[0];
+      
+      let brandContext = "";
+      if (project.brand?.brandPack) {
+         brandContext = `
+      Brand Execution Rules (CRITICAL):
+      - Voice & Tone: ${project.brand.brandPack.voiceTone || 'None specified'}
+      - Audience Resonance: ${project.brand.brandPack.audienceProfiles || 'None specified'}
+      - Banned Words (DO NOT USE): ${project.brand.brandPack.bannedWords || 'None specified'}
+      - Preferred Terminology: ${project.brand.brandPack.preferredWords || 'None specified'}
+      - SEO Rules: ${project.brand.brandPack.seoRules || 'None specified'}
+         `;
+      }
 
       const prompt = `You are an expert SEO Content Writer. Write a full, high-quality, 
       helpful blog article based on this brief:
@@ -296,11 +463,13 @@ async function startServer() {
       Target Audience: ${project.targetAudience}
       Primary Keyword: ${project.primaryKeyword}
       Secondary Keywords: ${project.secondaryKeywords}
+      ${brandContext}
 
       Return the article in a clean Markdown format. Focus on being originally helpful, NO generic fluff.`;
 
+      const model = await getPreferredModel();
       const response = await ai.models.generateContent({
-        model: "gemini-3.1-pro-preview",
+        model,
         contents: prompt
       });
       
@@ -322,6 +491,73 @@ async function startServer() {
       });
 
       res.json(draft);
+    } catch(err) {
+      console.error(err);
+      res.status(500).json({error: String(err)});
+    }
+  });
+
+  app.post('/api/projects/:id/quality-check', async (req, res) => {
+    try {
+      const project = await prisma.blogProject.findUnique({ 
+         where: { id: req.params.id },
+         include: { drafts: { orderBy: { createdAt: 'desc' }, take: 1 } }
+      });
+      if (!project || !project.drafts.length) return res.status(404).json({error: "No draft found"});
+      
+      const draft = project.drafts[0];
+      const prompt = `Perform a quality check on the following blog article. 
+      Evaluate:
+      - SEO Score (0-100)
+      - Readability (0-100)
+      - Usefulness (0-100)
+      - Originality (0-100)
+      - Safety (0-100)
+      - Potential Issues (JSON list)
+      - Recommendations (JSON list)
+      
+      Article Title: ${draft.title}
+      Article Content: ${draft.markdownContent}
+      
+      Return as JSON.`;
+
+      const model = await getPreferredModel();
+      const response = await ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              seoScore: { type: Type.NUMBER },
+              readabilityScore: { type: Type.NUMBER },
+              usefulnessScore: { type: Type.NUMBER },
+              originalityScore: { type: Type.NUMBER },
+              safetyScore: { type: Type.NUMBER },
+              issues: { type: Type.ARRAY, items: { type: Type.STRING } },
+              recommendations: { type: Type.ARRAY, items: { type: Type.STRING } },
+            }
+          }
+        }
+      });
+      
+      const checkData = JSON.parse(response.text || "{}");
+      const check = await prisma.qualityCheck.create({
+        data: {
+          articleDraftId: draft.id,
+          seoScore: checkData.seoScore || 0,
+          brandScore: checkData.readabilityScore || 0, // Mapping readability to brandScore for now
+          usefulnessScore: checkData.usefulnessScore || 0,
+          originalityScore: checkData.originalityScore || 0,
+          safetyScore: checkData.safetyScore || 0,
+          issues: JSON.stringify(Array.isArray(checkData.issues) ? checkData.issues : []),
+          recommendations: JSON.stringify(Array.isArray(checkData.recommendations) ? checkData.recommendations : []),
+          passed: true
+        }
+      });
+      
+      res.json(check);
     } catch(err) {
       console.error(err);
       res.status(500).json({error: String(err)});
