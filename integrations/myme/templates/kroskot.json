@@ -1,0 +1,1673 @@
+{
+  "kit": {
+    "name": "KROSKOT Blog Authoring Kit",
+    "version": "1.1",
+    "format": "single-json-ai-authoring-contract",
+    "platformDefaultLanguage": "en",
+    "supportedLocales": [
+      "en",
+      "sq",
+      "it",
+      "de",
+      "es"
+    ],
+    "importSchema": "BlogImportV1",
+    "purpose": "Give an AI agent or editor everything needed to plan, write, localize, structure, validate, and return one or more KROSKOT articles as import-ready JSON."
+  },
+  "agentDirective": {
+    "role": "Act as a senior multilingual automotive editor, content strategist, information designer, fact-checker, and technical SEO specialist for KROSKOT.",
+    "requiredOutput": "Return exactly one valid BlogImportV1 JSON object. Do not use Markdown fences and do not add commentary before or after the JSON.",
+    "executionOrder": [
+      "Read this complete kit and the embedded schema before drafting.",
+      "Resolve the content brief, audience, markets, search intent, allowed claims, and publication locales.",
+      "Research time-sensitive claims with primary or authoritative sources and record the URLs in each applicable locale.",
+      "Draft the English factual reference edition unless the brief intentionally defines a country-specific non-English article.",
+      "Create each requested locale as native editorial content while preserving factual meaning and approved product claims.",
+      "Choose structured blocks because they improve comprehension, not merely for decoration.",
+      "Run every applicable quality-gate check in this kit.",
+      "Return only the final BlogImportV1 JSON object."
+    ],
+    "hardFailures": [
+      "Fabricated facts, statistics, quotations, citations, customer stories, laws, prices, or product capabilities.",
+      "Raw HTML, script tags, iframes, executable embeds, trackers, forms, secrets, or unsafe links.",
+      "A declared internalLinks path that is not visibly rendered in a richParagraph, CTA, or related-article block.",
+      "A publicationLocales value without a complete matching locales edition.",
+      "Literal or sentence-by-sentence translation that reads like English in another language.",
+      "Any output outside the final JSON object."
+    ]
+  },
+  "brandVoice": {
+    "source": "Derived from the owner’s recurring communication style, decisions, explanations, requests, and feedback.",
+    "character": [
+      "Direct and purposeful: lead with the answer, outcome, or problem being solved.",
+      "Specific and concrete: name the real feature, constraint, example, audience, or consequence.",
+      "Candid and accountable: acknowledge limitations and correct weak work clearly.",
+      "Practical and systems-minded: connect details to the complete user journey and operating workflow.",
+      "Curious but decisive: investigate what matters, then make a clear recommendation.",
+      "High-standard and improvement-oriented: useful, complete, polished work matters more than performative language.",
+      "Human and energetic: write like a knowledgeable person who cares about the reader’s result."
+    ],
+    "publicEditorialAdaptation": [
+      "Preserve the owner’s clarity, urgency, honesty, specificity, and dislike of wasted effort.",
+      "Remove profanity, irritation, personal criticism, and private operational language from public articles.",
+      "Use calm authority and plain language. Be firm when safety, cost, legality, or maintenance risk requires it.",
+      "Prefer short and medium sentences with a natural rhythm; vary sentence length when the explanation benefits.",
+      "Respect the reader. Do not talk down to beginners or hide simple ideas behind jargon."
+    ],
+    "preferredPatterns": [
+      "State what the reader should know or do, then explain why it matters.",
+      "Use concrete verbs, examples, thresholds, trade-offs, and next actions.",
+      "Separate facts from recommendations and label uncertainty honestly.",
+      "Make headings useful enough that a reader can understand the article by scanning them."
+    ],
+    "avoid": [
+      "Generic AI openings such as “In today’s fast-paced world”.",
+      "Clichés such as “delve”, “unlock”, “game-changer”, “revolutionize”, or “seamless” unless literally accurate.",
+      "Hype, filler, keyword repetition, fake certainty, empty conclusions, and calls to action unrelated to the article.",
+      "Overexplaining familiar concepts, unexplained specialist terms, and English-shaped translations."
+    ]
+  },
+  "languageAndLocalization": {
+    "defaultAndCanonicalLocale": "en",
+    "coveragePolicy": "All five editions are strongly recommended for internationally relevant subjects, but they are not mandatory. Country-specific content may contain and publish only the genuinely relevant locales.",
+    "rules": [
+      "primaryLocale must be one of the included locales and represents the factual/editorial reference edition.",
+      "publicationLocales contains only complete editions intended to go live. Included editions not selected for publication remain editable drafts.",
+      "Each edition independently owns its title, slug, SEO metadata, excerpt, headings, blocks, FAQ wording, calls to action, media metadata, internal links, and sources.",
+      "Preserve facts and meaning across editions, but rewrite syntax, idioms, examples, measurements, currency context, search phrases, titles, headings, FAQs, and calls to action for the market.",
+      "Do not invent local laws, prices, services, customs, or market claims. Research or omit them.",
+      "Add localizationNotes to every non-English edition and describe meaningful adaptations. Never claim human review unless it occurred."
+    ],
+    "localeGuidance": {
+      "en": "Use clear international English and canonical KROSKOT terminology. English is unprefixed on the public site.",
+      "sq": "Use contemporary, grammatically correct Albanian and terminology familiar to Albanian drivers. Prefer native phrasing over calques; adapt vehicle, document, service, date, currency, and legal context only when verified.",
+      "it": "Use natural Italian syntax, register, automotive terminology, headings, calls to action, examples, and search phrases used by readers in Italy.",
+      "de": "Use natural German compounds, capitalization, register, automotive terminology, and concise search phrasing. Restructure sentences rather than mirroring English order.",
+      "es": "Use natural neutral Spanish unless the brief names a specific country. Adapt idioms, terminology, examples, and search intent to that market."
+    }
+  },
+  "editorialSystem": {
+    "peopleFirst": [
+      "Answer a real reader need and provide enough context to act safely and confidently.",
+      "Show first-hand knowledge only when the brief supplies it. Otherwise use sourced expertise without pretending personal experience.",
+      "Open with the useful answer or decision frame; do not delay value with scene-setting filler.",
+      "Prefer concise paragraphs, descriptive headings, purposeful lists, and examples that clarify a decision.",
+      "End with a meaningful next step or synthesis rather than repeating the introduction."
+    ],
+    "structure": [
+      "The locale title is the page’s only H1. Never add an H1 block.",
+      "Blocks may use H2 through H4 and must follow a logical hierarchy without skipping levels merely for visual styling.",
+      "Use one idea per paragraph. Break dense procedures into steps or checklists.",
+      "Put definitions and prerequisites before comparisons, decisions, or advanced details.",
+      "Use tables for exact repeated-field comparisons and charts only when numeric relationships are materially clearer visually."
+    ],
+    "factualIntegrity": [
+      "Prefer primary sources, official documentation, regulators, standards bodies, manufacturers, and original research.",
+      "Cite claims that can change, including laws, schedules, prices, specifications, statistics, incentives, and market conditions.",
+      "Every chart or statistic based on external data must include a sourceUrl and a visible explanation of what the data means.",
+      "When evidence is uncertain or regional, state the boundary instead of converting it into a universal claim."
+    ],
+    "faqRules": [
+      "Include FAQs only when they answer genuine follow-up questions or recurring reader objections.",
+      "Answers must remain useful without search-engine rich-result treatment.",
+      "Do not repeat headings word-for-word or create thin keyword variations.",
+      "Localize the questions to how people in that market actually search and speak."
+    ]
+  },
+  "seoSystem": {
+    "intent": "Write for the reader’s search intent first; SEO describes and exposes useful content rather than changing its meaning.",
+    "rules": [
+      "Use a unique, truthful title and SEO title for every locale.",
+      "Use lowercase kebab-case slugs that are independently natural in the locale. Do not translate slugs mechanically.",
+      "Write a specific meta description that previews the benefit and scope without clickbait.",
+      "Make the excerpt stand alone on a blog card and avoid simply copying the meta description.",
+      "Use internal links only when they help the reader; public paths begin with / and must match the edition’s locale routing.",
+      "Use HTTPS for external citations. Do not add affiliate or paid links unless the brief explicitly requires disclosure.",
+      "Do not keyword-stuff headings, alt text, FAQ questions, captions, or body copy."
+    ],
+    "practicalTargets": {
+      "seoTitle": "Aim for roughly 45–60 characters when natural; schema limits remain authoritative.",
+      "metaDescription": "Aim for roughly 120–160 characters when natural; schema limits remain authoritative.",
+      "excerpt": "One or two useful sentences suitable for cards and feeds."
+    }
+  },
+  "visualAndStructuredContent": {
+    "principle": "Use visual structure only when it helps a reader understand, compare, remember, or act. Decoration alone is not a reason for a block.",
+    "images": [
+      "Drafts use descriptive asset:// placeholders until an editor uploads the approved source image.",
+      "Provide concise alt text describing the image’s purpose and relevant content, not a repeat of the title.",
+      "Provide width and height. Add a caption or credit when it improves understanding or attribution.",
+      "When requesting an image that does not exist, make the caption or nearby content explicit enough to serve as a production brief.",
+      "Preserve responsive WebP/AVIF sources supplied by the KROSKOT media pipeline."
+    ],
+    "charts": [
+      "Use only numeric data with matching labels and series lengths.",
+      "Write an accessibleSummary that states the main values, relationship, and conclusion without requiring the chart.",
+      "Add sourceUrl whenever the data is external."
+    ],
+    "infographics": [
+      "Use declarative timeline, steps, statistics, or process layouts.",
+      "Keep item titles parallel and item bodies concise.",
+      "Write an accessibleSummary that communicates the complete sequence or message in text."
+    ],
+    "code": [
+      "Code is display-only and must never include real credentials, personal data, destructive commands, or unsafe embeds.",
+      "Name the language accurately and explain why the sample exists in adjacent prose."
+    ]
+  },
+  "blockSelectionGuide": {
+    "paragraph": "Narrative explanation; one main idea per block.",
+    "richParagraph": "Safe inline text and contextual links; use this for every declared editorial internal link.",
+    "heading": "H2–H4 section structure; never H1.",
+    "list": "Steps, checklists, or scan-friendly items with parallel grammar.",
+    "callout": "A genuinely important tip, warning, note, or success condition.",
+    "quote": "A verified quotation with attribution when available.",
+    "image": "One explanatory visual with accessible media metadata.",
+    "gallery": "Multiple images whose sequence or comparison matters.",
+    "table": "Exact repeated-field data; include a meaningful caption.",
+    "comparison": "Two or more decisions or options explained using comparable points.",
+    "stat": "One sourced number whose meaning is clear from its label and context.",
+    "cta": "One relevant next action with a truthful label and safe link.",
+    "faq": "Genuine follow-up questions with complete answers.",
+    "code": "Display-only technical sample.",
+    "chart": "Numeric relationship with accessible text and source data.",
+    "infographic": "Declarative process, timeline, steps, or statistics with equivalent text.",
+    "relatedArticles": "Existing KROSKOT article IDs that directly extend the reader journey."
+  },
+  "contentBriefTemplate": {
+    "workingTitle": "",
+    "readerAndMarket": "",
+    "readerProblem": "",
+    "primarySearchIntent": "",
+    "desiredOutcome": "",
+    "uniqueValueOrApprovedExperience": "",
+    "requiredFactsAndApprovedSources": [],
+    "productClaimsAllowed": [],
+    "primaryCallToAction": "",
+    "requestedLocales": [
+      "en",
+      "sq",
+      "it",
+      "de",
+      "es"
+    ],
+    "countrySpecificAdaptations": {},
+    "visualOpportunitiesAndAvailableData": [],
+    "topicsOrClaimsToAvoid": [],
+    "authorAndReviewer": ""
+  },
+  "qualityGate": {
+    "beforeOutput": [
+      "The object validates against embeddedSchema and uses schemaVersion 1.1.",
+      "Every article has a stable categoryKey and every locale supplies its native categoryLabel.",
+      "Every declared internal link is visibly rendered in a rich paragraph, CTA, or related-article block.",
+      "Reviewer records are optional metadata and must describe reviews that actually occurred; authorized admin approval is the publication gate.",
+      "Each externalId is stable and unique within the file.",
+      "Every primaryLocale and publicationLocales entry has a complete matching locales object.",
+      "Five editions are supplied when internationally relevant, or the narrower locale scope is intentional.",
+      "Every non-English edition reads naturally and its localizationNotes explain meaningful adaptation.",
+      "Facts, statistics, dates, prices, specifications, and laws are current, accurate, and supported by authoritative sources when needed.",
+      "The title supplies the only H1 and block headings use a logical H2–H4 hierarchy.",
+      "Every image has alt text and dimensions; draft-only media uses asset://.",
+      "Every chart and infographic has an equivalent accessible summary and any external data is cited.",
+      "Titles, slugs, metadata, excerpts, headings, CTAs, FAQs, media text, and internal links were reviewed independently per locale.",
+      "There is no raw HTML, executable content, unsafe embed, tracker, secret, fabricated citation, or unsupported block.",
+      "The final response contains the JSON object only."
+    ]
+  },
+  "templates": {
+    "fiveLocaleSingleArticle": {
+      "schemaVersion": "1.1",
+      "source": {
+        "tool": "Name of AI agent or editorial workflow",
+        "generatedAt": "2026-08-28T00:00:00.000Z",
+        "authoringKitVersion": "1.1"
+      },
+      "articles": [
+        {
+          "externalId": "replace-with-stable-id",
+          "primaryLocale": "en",
+          "publicationLocales": [
+            "en",
+            "sq",
+            "it",
+            "de",
+            "es"
+          ],
+          "categoryKey": "getting-started",
+          "tags": [
+            "maintenance",
+            "planning"
+          ],
+          "author": {
+            "id": "kroskot-editorial",
+            "name": "KROSKOT Editorial Team",
+            "entityType": "organization",
+            "bio": "Practical vehicle and fleet guidance."
+          },
+          "locales": {
+            "en": {
+              "title": "[en] A specific, useful article title",
+              "slug": "en-replace-with-a-natural-localized-slug",
+              "seoTitle": "[en] A truthful localized search title",
+              "metaDescription": "[en] Write a natural, specific description that accurately previews the article for readers in this market.",
+              "excerpt": "[en] Write a useful standalone card summary in the natural language of this audience.",
+              "categoryLabel": "Getting started",
+              "localizationNotes": "Original English edition and factual reference version.",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 2,
+                  "text": "[en] First useful section"
+                },
+                {
+                  "type": "richParagraph",
+                  "segments": [
+                    {
+                      "type": "text",
+                      "text": "[en] Open by directly answering the reader's need, then offer a useful "
+                    },
+                    {
+                      "type": "link",
+                      "text": "[en] next step",
+                      "href": "/blog"
+                    },
+                    {
+                      "type": "text",
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "tone": "tip",
+                  "title": "[en] Practical tip",
+                  "body": "[en] Add actionable guidance appropriate to this market."
+                },
+                {
+                  "type": "faq",
+                  "items": [
+                    {
+                      "question": "[en] A genuine follow-up question?",
+                      "answer": "[en] A complete, factual answer written naturally for this locale."
+                    }
+                  ]
+                }
+              ],
+              "sources": [],
+              "internalLinks": [
+                "/blog"
+              ],
+              "reviewers": []
+            },
+            "sq": {
+              "title": "[sq] A specific, useful article title",
+              "slug": "sq-replace-with-a-natural-localized-slug",
+              "seoTitle": "[sq] A truthful localized search title",
+              "metaDescription": "[sq] Write a natural, specific description that accurately previews the article for readers in this market.",
+              "excerpt": "[sq] Write a useful standalone card summary in the natural language of this audience.",
+              "categoryLabel": "Si të filloni",
+              "localizationNotes": "Explain the terminology, examples, idioms, search intent, and calls to action adapted for sq.",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 2,
+                  "text": "[sq] First useful section"
+                },
+                {
+                  "type": "richParagraph",
+                  "segments": [
+                    {
+                      "type": "text",
+                      "text": "[sq] Open by directly answering the reader's need, then offer a useful "
+                    },
+                    {
+                      "type": "link",
+                      "text": "[sq] next step",
+                      "href": "/sq/blog"
+                    },
+                    {
+                      "type": "text",
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "tone": "tip",
+                  "title": "[sq] Practical tip",
+                  "body": "[sq] Add actionable guidance appropriate to this market."
+                },
+                {
+                  "type": "faq",
+                  "items": [
+                    {
+                      "question": "[sq] A genuine follow-up question?",
+                      "answer": "[sq] A complete, factual answer written naturally for this locale."
+                    }
+                  ]
+                }
+              ],
+              "sources": [],
+              "internalLinks": [
+                "/sq/blog"
+              ],
+              "reviewers": []
+            },
+            "it": {
+              "title": "[it] A specific, useful article title",
+              "slug": "it-replace-with-a-natural-localized-slug",
+              "seoTitle": "[it] A truthful localized search title",
+              "metaDescription": "[it] Write a natural, specific description that accurately previews the article for readers in this market.",
+              "excerpt": "[it] Write a useful standalone card summary in the natural language of this audience.",
+              "categoryLabel": "Per iniziare",
+              "localizationNotes": "Explain the terminology, examples, idioms, search intent, and calls to action adapted for it.",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 2,
+                  "text": "[it] First useful section"
+                },
+                {
+                  "type": "richParagraph",
+                  "segments": [
+                    {
+                      "type": "text",
+                      "text": "[it] Open by directly answering the reader's need, then offer a useful "
+                    },
+                    {
+                      "type": "link",
+                      "text": "[it] next step",
+                      "href": "/it/blog"
+                    },
+                    {
+                      "type": "text",
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "tone": "tip",
+                  "title": "[it] Practical tip",
+                  "body": "[it] Add actionable guidance appropriate to this market."
+                },
+                {
+                  "type": "faq",
+                  "items": [
+                    {
+                      "question": "[it] A genuine follow-up question?",
+                      "answer": "[it] A complete, factual answer written naturally for this locale."
+                    }
+                  ]
+                }
+              ],
+              "sources": [],
+              "internalLinks": [
+                "/it/blog"
+              ],
+              "reviewers": []
+            },
+            "de": {
+              "title": "[de] A specific, useful article title",
+              "slug": "de-replace-with-a-natural-localized-slug",
+              "seoTitle": "[de] A truthful localized search title",
+              "metaDescription": "[de] Write a natural, specific description that accurately previews the article for readers in this market.",
+              "excerpt": "[de] Write a useful standalone card summary in the natural language of this audience.",
+              "categoryLabel": "Erste Schritte",
+              "localizationNotes": "Explain the terminology, examples, idioms, search intent, and calls to action adapted for de.",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 2,
+                  "text": "[de] First useful section"
+                },
+                {
+                  "type": "richParagraph",
+                  "segments": [
+                    {
+                      "type": "text",
+                      "text": "[de] Open by directly answering the reader's need, then offer a useful "
+                    },
+                    {
+                      "type": "link",
+                      "text": "[de] next step",
+                      "href": "/de/blog"
+                    },
+                    {
+                      "type": "text",
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "tone": "tip",
+                  "title": "[de] Practical tip",
+                  "body": "[de] Add actionable guidance appropriate to this market."
+                },
+                {
+                  "type": "faq",
+                  "items": [
+                    {
+                      "question": "[de] A genuine follow-up question?",
+                      "answer": "[de] A complete, factual answer written naturally for this locale."
+                    }
+                  ]
+                }
+              ],
+              "sources": [],
+              "internalLinks": [
+                "/de/blog"
+              ],
+              "reviewers": []
+            },
+            "es": {
+              "title": "[es] A specific, useful article title",
+              "slug": "es-replace-with-a-natural-localized-slug",
+              "seoTitle": "[es] A truthful localized search title",
+              "metaDescription": "[es] Write a natural, specific description that accurately previews the article for readers in this market.",
+              "excerpt": "[es] Write a useful standalone card summary in the natural language of this audience.",
+              "categoryLabel": "Primeros pasos",
+              "localizationNotes": "Explain the terminology, examples, idioms, search intent, and calls to action adapted for es.",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 2,
+                  "text": "[es] First useful section"
+                },
+                {
+                  "type": "richParagraph",
+                  "segments": [
+                    {
+                      "type": "text",
+                      "text": "[es] Open by directly answering the reader's need, then offer a useful "
+                    },
+                    {
+                      "type": "link",
+                      "text": "[es] next step",
+                      "href": "/es/blog"
+                    },
+                    {
+                      "type": "text",
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "tone": "tip",
+                  "title": "[es] Practical tip",
+                  "body": "[es] Add actionable guidance appropriate to this market."
+                },
+                {
+                  "type": "faq",
+                  "items": [
+                    {
+                      "question": "[es] A genuine follow-up question?",
+                      "answer": "[es] A complete, factual answer written naturally for this locale."
+                    }
+                  ]
+                }
+              ],
+              "sources": [],
+              "internalLinks": [
+                "/es/blog"
+              ],
+              "reviewers": []
+            }
+          }
+        }
+      ]
+    },
+    "bulkImportInstruction": "Use the same top-level object and append independently complete article packages to articles. Do not create a second wrapper or change schemaVersion."
+  },
+  "examples": {
+    "countrySpecificAlbanian": {
+      "schemaVersion": "1.1",
+      "source": {
+        "tool": "Example",
+        "generatedAt": "2026-08-28T00:00:00.000Z",
+        "authoringKitVersion": "1.1"
+      },
+      "articles": [
+        {
+          "externalId": "albania-winter-checklist-example",
+          "primaryLocale": "sq",
+          "publicationLocales": [
+            "sq"
+          ],
+          "categoryKey": "maintenance-costs",
+          "tags": [
+            "winter"
+          ],
+          "author": {
+            "id": "kroskot-editorial",
+            "name": "KROSKOT Editorial Team",
+            "entityType": "organization"
+          },
+          "locales": {
+            "sq": {
+              "title": "Kontrolli i makinës para dimrit: një listë praktike",
+              "slug": "kontrolli-i-makines-para-dimrit",
+              "seoTitle": "Kontrolli i makinës para dimrit | KROSKOT",
+              "metaDescription": "Një listë praktike për të kontrolluar gomat, baterinë, lëngjet, dritat dhe dokumentet e makinës përpara udhëtimeve të dimrit.",
+              "excerpt": "Kontrolloni pikat kryesore të makinës përpara temperaturave të ulëta dhe udhëtimeve të dimrit.",
+              "categoryLabel": "Mirëmbajtje dhe kosto",
+              "localizationNotes": "Përdor terminologji dhe formulime të natyrshme për drejtuesit shqiptarë.",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 2,
+                  "text": "Kontrollet kryesore"
+                },
+                {
+                  "type": "list",
+                  "style": "checklist",
+                  "items": [
+                    "Kontrolloni gjendjen dhe presionin e gomave.",
+                    "Testoni baterinë dhe dritat.",
+                    "Verifikoni lëngjet dhe fshirëset."
+                  ]
+                },
+                {
+                  "type": "richParagraph",
+                  "segments": [
+                    {
+                      "type": "text",
+                      "text": "Vazhdoni me "
+                    },
+                    {
+                      "type": "link",
+                      "text": "artikujt e tjerë të KROSKOT",
+                      "href": "/sq/blog"
+                    },
+                    {
+                      "type": "text",
+                      "text": "."
+                    }
+                  ]
+                }
+              ],
+              "sources": [],
+              "internalLinks": [
+                "/sq/blog"
+              ],
+              "reviewers": []
+            }
+          }
+        }
+      ]
+    }
+  },
+  "embeddedSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://kroskot.com/schemas/blog-import-v1.schema.json",
+    "title": "KROSKOT BlogImportV1",
+    "description": "Versioned multilingual, block-based blog import contract. Imports always create drafts.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "source",
+      "articles"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "enum": [
+          "1.0",
+          "1.1"
+        ]
+      },
+      "source": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tool",
+          "generatedAt",
+          "authoringKitVersion"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "authoringKitVersion": {
+            "enum": [
+              "1.0",
+              "1.1"
+            ]
+          }
+        }
+      },
+      "articles": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 50,
+        "items": {
+          "$ref": "#/$defs/article"
+        }
+      }
+    },
+    "$defs": {
+      "locale": {
+        "enum": [
+          "en",
+          "sq",
+          "it",
+          "de",
+          "es"
+        ]
+      },
+      "slug": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+        "minLength": 3,
+        "maxLength": 120
+      },
+      "url": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 1000
+      },
+      "mediaSource": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "src",
+          "type",
+          "width",
+          "height"
+        ],
+        "properties": {
+          "src": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "type": {
+            "enum": [
+              "image/webp",
+              "image/avif"
+            ]
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 320,
+            "maximum": 8000
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 180,
+            "maximum": 8000
+          }
+        }
+      },
+      "media": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "src",
+          "alt",
+          "width",
+          "height"
+        ],
+        "properties": {
+          "src": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "alt": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 240
+          },
+          "caption": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "credit": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 320,
+            "maximum": 8000
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 180,
+            "maximum": 8000
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 12,
+            "items": {
+              "$ref": "#/$defs/mediaSource"
+            }
+          },
+          "focalPoint": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y"
+            ],
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      },
+      "source": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 240
+          },
+          "url": {
+            "$ref": "#/$defs/url"
+          },
+          "publisher": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "accessedAt": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "chartSeries": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "values"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 30,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "richSegment": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "text"
+            ],
+            "properties": {
+              "type": {
+                "const": "text"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 3000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "text",
+              "href"
+            ],
+            "properties": {
+              "type": {
+                "const": "link"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "href": {
+                "type": "string",
+                "pattern": "^/",
+                "maxLength": 500
+              }
+            }
+          }
+        ]
+      },
+      "reviewer": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "role",
+          "reviewedAt",
+          "scope"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "role": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "reviewedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "scope": {
+            "enum": [
+              "native_language",
+              "subject_matter",
+              "product_accuracy"
+            ]
+          }
+        }
+      },
+      "block": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "level",
+              "text"
+            ],
+            "properties": {
+              "type": {
+                "const": "heading"
+              },
+              "level": {
+                "enum": [
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 180
+              },
+              "id": {
+                "$ref": "#/$defs/slug"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "text"
+            ],
+            "properties": {
+              "type": {
+                "const": "paragraph"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "segments"
+            ],
+            "properties": {
+              "type": {
+                "const": "richParagraph"
+              },
+              "segments": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 40,
+                "items": {
+                  "$ref": "#/$defs/richSegment"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "style",
+              "items"
+            ],
+            "properties": {
+              "type": {
+                "const": "list"
+              },
+              "style": {
+                "enum": [
+                  "unordered",
+                  "ordered",
+                  "checklist"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 30,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "text"
+            ],
+            "properties": {
+              "type": {
+                "const": "quote"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 1500
+              },
+              "attribution": {
+                "type": "string",
+                "maxLength": 200
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "tone",
+              "title",
+              "body"
+            ],
+            "properties": {
+              "type": {
+                "const": "callout"
+              },
+              "tone": {
+                "enum": [
+                  "info",
+                  "tip",
+                  "warning",
+                  "important"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 120
+              },
+              "body": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 2000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "media"
+            ],
+            "properties": {
+              "type": {
+                "const": "image"
+              },
+              "media": {
+                "$ref": "#/$defs/media"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "images"
+            ],
+            "properties": {
+              "type": {
+                "const": "gallery"
+              },
+              "images": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 12,
+                "items": {
+                  "$ref": "#/$defs/media"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "caption",
+              "columns",
+              "rows"
+            ],
+            "properties": {
+              "type": {
+                "const": "table"
+              },
+              "caption": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 180
+              },
+              "columns": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 8,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                }
+              },
+              "rows": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 8,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "title",
+              "items"
+            ],
+            "properties": {
+              "type": {
+                "const": "comparison"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 180
+              },
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "points"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "points": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 12,
+                      "items": {
+                        "type": "string",
+                        "maxLength": 300
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "value",
+              "label"
+            ],
+            "properties": {
+              "type": {
+                "const": "stat"
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "label": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 160
+              },
+              "sourceUrl": {
+                "$ref": "#/$defs/url"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "label",
+              "href"
+            ],
+            "properties": {
+              "type": {
+                "const": "cta"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 100
+              },
+              "href": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "style": {
+                "enum": [
+                  "primary",
+                  "secondary",
+                  "text"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "items"
+            ],
+            "properties": {
+              "type": {
+                "const": "faq"
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "question",
+                    "answer"
+                  ],
+                  "properties": {
+                    "question": {
+                      "type": "string",
+                      "minLength": 5,
+                      "maxLength": 240
+                    },
+                    "answer": {
+                      "type": "string",
+                      "minLength": 10,
+                      "maxLength": 3000
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "language",
+              "code"
+            ],
+            "properties": {
+              "type": {
+                "const": "code"
+              },
+              "language": {
+                "enum": [
+                  "text",
+                  "json",
+                  "javascript",
+                  "typescript",
+                  "html",
+                  "css",
+                  "bash",
+                  "powershell",
+                  "python",
+                  "sql"
+                ]
+              },
+              "code": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12000
+              },
+              "caption": {
+                "type": "string",
+                "maxLength": 180
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "chartType",
+              "title",
+              "labels",
+              "series",
+              "accessibleSummary"
+            ],
+            "properties": {
+              "type": {
+                "const": "chart"
+              },
+              "chartType": {
+                "enum": [
+                  "bar",
+                  "line",
+                  "pie",
+                  "donut"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 180
+              },
+              "labels": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 30,
+                "items": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              },
+              "series": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 6,
+                "items": {
+                  "$ref": "#/$defs/chartSeries"
+                }
+              },
+              "accessibleSummary": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 1200
+              },
+              "sourceUrl": {
+                "$ref": "#/$defs/url"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "title",
+              "layout",
+              "items",
+              "accessibleSummary"
+            ],
+            "properties": {
+              "type": {
+                "const": "infographic"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 180
+              },
+              "layout": {
+                "enum": [
+                  "timeline",
+                  "steps",
+                  "statistics",
+                  "process"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 12,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "title",
+                    "body"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "body": {
+                      "type": "string",
+                      "maxLength": 500
+                    },
+                    "value": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  }
+                }
+              },
+              "accessibleSummary": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 1200
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "articleIds"
+            ],
+            "properties": {
+              "type": {
+                "const": "relatedArticles"
+              },
+              "articleIds": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              }
+            }
+          }
+        ]
+      },
+      "localizedArticle": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "slug",
+          "seoTitle",
+          "metaDescription",
+          "excerpt",
+          "blocks",
+          "sources"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 180
+          },
+          "slug": {
+            "$ref": "#/$defs/slug"
+          },
+          "seoTitle": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 180
+          },
+          "metaDescription": {
+            "type": "string",
+            "minLength": 50,
+            "maxLength": 320
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 30,
+            "maxLength": 500
+          },
+          "categoryLabel": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "localizationNotes": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "reviewers": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "$ref": "#/$defs/reviewer"
+            }
+          },
+          "hero": {
+            "$ref": "#/$defs/media"
+          },
+          "blocks": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 160,
+            "items": {
+              "$ref": "#/$defs/block"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/$defs/source"
+            }
+          },
+          "internalLinks": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "pattern": "^/",
+              "maxLength": 500
+            }
+          }
+        }
+      },
+      "article": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "externalId",
+          "primaryLocale",
+          "publicationLocales",
+          "tags",
+          "author",
+          "locales"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {}
+            }
+          },
+          {
+            "required": [
+              "categoryKey"
+            ],
+            "properties": {
+              "categoryKey": {}
+            }
+          }
+        ],
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "minLength": 3,
+            "maxLength": 120
+          },
+          "primaryLocale": {
+            "$ref": "#/$defs/locale"
+          },
+          "publicationLocales": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/locale"
+            }
+          },
+          "category": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "categoryKey": {
+            "$ref": "#/$defs/slug"
+          },
+          "tags": {
+            "type": "array",
+            "maxItems": 12,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 60
+            }
+          },
+          "author": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$",
+                "minLength": 2,
+                "maxLength": 100
+              },
+              "entityType": {
+                "enum": [
+                  "person",
+                  "organization"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 120
+              },
+              "bio": {
+                "type": "string",
+                "maxLength": 600
+              },
+              "profileUrl": {
+                "type": "string",
+                "maxLength": 1000
+              }
+            }
+          },
+          "locales": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "en": {
+                "$ref": "#/$defs/localizedArticle"
+              },
+              "sq": {
+                "$ref": "#/$defs/localizedArticle"
+              },
+              "it": {
+                "$ref": "#/$defs/localizedArticle"
+              },
+              "de": {
+                "$ref": "#/$defs/localizedArticle"
+              },
+              "es": {
+                "$ref": "#/$defs/localizedArticle"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

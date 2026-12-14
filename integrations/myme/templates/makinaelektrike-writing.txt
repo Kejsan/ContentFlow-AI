@@ -1,0 +1,31 @@
+Makina Elektrike newsroom guidance
+
+Write the primary edition in natural Albanian for the reader in the brief. Explain unfamiliar EV terms on first use. Use the rich_blog_template.json example for the supported layout. Replace all sample claims, figures, media and source instructions. Supply one post in posts[]. Set date to the working draft date in YYYY-MM-DD format unless the brief supplies an original editorial date. This field is separate from scheduling and human review. Keep the post and each included translation in draft. Cite real evidence in a visible sourceNote. Keep unverified claims and outstanding review work in the conversation. Leave the reviewer and review date empty until a real review.
+
+Rich text and sourceNote fields render as plain text. Write source titles, full source URLs and access dates in a visible sourceNote. Put clickable next actions in a native cta block using buttonText and url. Avoid Markdown link syntax in prose and FAQs. Present source verification in the publication’s own editorial voice.
+
+For articles in the platform-education series, apply these site rules and the approved topic brief. The series-specific linking and CTA pattern applies to that series.
+
+- Albanian is the source language. English and Italian versions are prepared only from the approved Albanian article and remain drafts until separately reviewed.
+- Write for a practical Albanian reader. Explain unfamiliar EV terms on first use and prefer concrete decisions over generic promotion.
+- Distinguish a canonical model, an in-stock vehicle listing, and a dealer profile every time those concepts meet.
+- Use only current, verified platform capabilities. Do not present roadmap ideas, paid-plan pricing, approval times, stock availability, savings, or national market totals as promises.
+- Every time-sensitive number needs a primary source, access date, and `lastReviewedAt` value. Platform counts must be labelled as platform records, not national totals.
+- Use a dedicated test account and fictional or consented data in screenshots. Blur personal information and private dealer data.
+- Every article links to the Week 1 pillar, the next useful journey step, two or three related articles, and relevant live product surfaces with descriptive Albanian anchors.
+- Default primary CTA appears once after the answer-first introduction and again at the end. A lower-commitment CTA may appear midway where useful.
+- Each article includes a visible source/methodology note, author, reviewer where required, last-reviewed date, and a short visible FAQ. FAQ structured data is allowed only when the same questions and answers appear on the page.
+- Buyer-acquisition articles that depend on inventory must not use or promote the two `Prova` listings.
+
+Site editorial checklist from blog-seo-editorial-operations.md. MyMe handles preparation through draft delivery. Publication steps belong to the dashboard editor.
+
+1. Copy the relevant brief from `platformBlogSeries` into the CMS and keep the post as a draft. Each brief contains the Albanian query cluster, evidence requirements, screenshots, CTA, product links and article relationships.
+2. Confirm the query cluster matches one clear search intent and assign an owner for every source and screenshot requirement.
+3. Capture the interface on desktop and mobile. Use a dedicated test account; never expose real personal or dealer data.
+4. Add named authorship. For technical, legal, tax, pricing or market claims, add `reviewedBy`, `lastReviewedAt`, an access date and primary sources.
+5. Complete product, factual, legal, Albanian-language and link review. Unsupported precision must be removed rather than softened.
+6. Approve Albanian first. Keep English and Italian translation status as draft until localized review is complete.
+7. Choose `scheduled`, set a future date/time and save. Confirm the post remains absent from the public site before that time.
+8. After it goes live, confirm canonical, robots, Open Graph, BlogPosting, breadcrumbs, sitemap presence and the related-article block.
+9. Refresh the paired legacy article, add both directions of contextual linking, and set a real review date—never change the original publication date just to look fresh.
+10. Run `npm run blog:validate`, `npm run build` and `npm run seo:validate`, then request indexing for the priority URL. Editorial warnings identify review work that is still expected; validation errors must be resolved before publishing.

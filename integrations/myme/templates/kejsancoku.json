@@ -1,0 +1,239 @@
+{
+  "_instructions": {
+    "purpose": "Agent writing guide and import-compatible block examples, version 2026-10-20. Read this guide, research the subject, then replace the examples with an original article. This is not a publishable article. Remove _instructions from the final JSON; the importer ignores it.",
+    "companionBrief": "/blog-article-template.txt",
+    "voice": [
+      "Start with a concrete reader problem, a direct answer and a specific promise. Explain why each recommendation matters and show how to apply it.",
+      "Use natural, practical language, short paragraphs, descriptive headings and worked examples. Avoid generic introductions, filler, inflated claims and repetitive heading-paragraph sections.",
+      "Attribute first-person experience to Kejsan only when supplied or verified. Never invent clients, projects, quotations, results or review dates."
+    ],
+    "researchAndCitations": [
+      "You have internet access: research before drafting. Search for recent relevant information, then open and read the original sources. Prefer official documentation, original studies, first-party datasets and named expert analysis. Search snippets and AI summaries are discovery tools, not evidence.",
+      "Check the publication/update date AND the period the evidence describes. Use the latest relevant reliable evidence, rather than choosing a source solely because it is new. Check whether newer releases, corrections or data supersede it; explain meaningful disagreement or uncertainty.",
+      "For a researched guide, aim for 3-5 directly relevant primary sources, scaling to the topic rather than filling a quota. Find current statistics when they help answer the question or substantiate a comparison. Experience-led articles may need fewer external sources, but externally checkable claims still need support.",
+      "Verify every statistic against its original source. Retain units, date/period, geography, population/sample, method and limitations. Distinguish correlation from causation and measured results from estimates. Show the method for derived values. Do not compare incompatible metrics or imply old data measures the present.",
+      "Place descriptive inline Markdown links immediately beside the claims they support. Include a sourceNote listing the sources, what each supports and when you actually accessed it. Do not use bare citation numbers, fabricated URLs or tool-specific citation tokens.",
+      "If a source is inaccessible, find an accessible equivalent or omit/qualify the claim. Never imply you read evidence you did not access. Report any remaining evidence gap before final delivery."
+    ],
+    "visualPlan": [
+      "Choose a visual structure for this article before writing. For a normal explanatory guide, aim for at least 3 useful non-text block types, interleaved with prose. Short pieces may need fewer. This is a quality target, not a quota; do not use every example or add decorative filler.",
+      "Explore broadly: owned screenshots, annotated examples, original diagrams, timelines, decision trees, maps, before/after comparisons, sourced graphs, tables, cards, numbered processes, checklists, callouts and accurately attributed quotations. Select the formats that best explain the subject. A numbered-list reference is only one example, not a style constraint.",
+      "Use a relevant hero and, where helpful, 1-2 inline visuals. Research usable visual sources or create an original explanatory graphic. Check image availability, rights and attribution. Do not hotlink an image without permission or invent its URL. Prefer approved public Media assets. Never present an illustration or generated image as a real screenshot, result or dataset.",
+      "Render screenshots, diagrams and other finished graphics using image blocks with real public src, meaningful alt, explanatory caption and source/credit. Use readable labels, high contrast and the site's navy/coral/teal palette where appropriate. Make essential information understandable in the surrounding text. Label conceptual diagrams as conceptual, not measured.",
+      "Use comparisonTable for tradeoffs, processSteps for a sequence or timeline, checklist for verifiable actions, cardGrid for distinct examples and alert for a useful takeaway. Text highlights can show an original takeaway or a short verified quotation with attribution.",
+      "Use chart and metricGrid only when researched or supplied verified numbers add value. Include source, units, reporting period, sample/scope, limitations and the reader takeaway. Use bar for category comparisons and line for an ordered time series. Keep values numeric; put units in suffix. Never invent numbers to satisfy this template. Without suitable data, use a qualitative comparison or original explanatory diagram.",
+      "Native charts support only bar and line. For other graph types, maps or complex diagrams, create a finished image with a source/method caption and a readable text equivalent; do not invent unsupported block types. Never put SVG, Mermaid, raw HTML or scripts into block strings.",
+      "The example chart and metric below are explicitly synthetic format samples, not evidence. Replace with verified data or remove. Replace/remove the placeholder image. If a visual needs creating or uploading, provide its brief, intended placement, alt, caption and credit separately before delivery; do not leave fake URLs in the article."
+    ],
+    "format": [
+      "Return one unfenced valid JSON article object. contentBlocks is the canonical body; keep sections empty. Supported types: text, image, alert, metricGrid, cardGrid, checklist, processSteps, chart, comparisonTable, sourceNote, cta.",
+      "Inline text supports [descriptive label](https://verified-source-page), **bold**, *emphasis* and `code`. Markdown images do not render in text blocks; use type image. Markdown tables and multiline Markdown lists are not layouts; use native table/list blocks. Keep required square brackets in JSON arrays and Markdown citation links.",
+      "Use stable IDs starting with a letter, unique across contentBlocks and sidebarBlocks. Maximum 40 blocks per array. Table rows need one cell per columns entry; optional label is a separate first column. List items and short labels must stay within 240 characters.",
+      "Allowed categories: seo, marketing, content, site-building, projects, career. Audiences: practitioners, builders, collaborators, general. Use only verified existing internal routes and related article slugs. Choose one reader-relevant next action; do not force a sales CTA. FAQs should answer remaining real questions.",
+      "Replace the example date with the intended editorial date, preserving the original date on updates. Estimate readTime from the final article. Keep status draft, published false and scheduledFor null. Leave canonicalUrl and review fields null unless a real approved value exists.",
+      "If Albanian is requested, add translations.sq with status draft. Translate every visible nested field: metadata, body, image alt/caption, source labels, table cells, chart labels/suffixes, sidebars and FAQs. Preserve source URLs, IDs, block types and numeric data; use verified locale-specific internal routes. Otherwise omit translations. Never copy English as a fallback."
+    ],
+    "finalReview": [
+      "Does the article answer the question with concrete reasoning and examples, rather than just headings and paragraphs? Are visuals useful and placed beside the relevant explanation?",
+      "Check every factual claim, source link, image right/credit and numeric value. Replace/remove all sample text, sample data, placeholders and instruction blocks.",
+      "Parse the JSON, check block shapes/IDs, then preview the import and review desktop/mobile presentation, image loading, captions, citations, accessible chart tables and complete translations before publishing."
+    ]
+  },
+  "title": "Replace with a specific reader-focused title",
+  "slug": "replace-with-your-stable-slug",
+  "excerpt": "State the reader problem, practical answer and what this article helps them do.",
+  "author": "Kejsan Coku",
+  "date": "2026-10-20",
+  "readTime": "7 min read",
+  "imageUrl": "",
+  "imageAlt": "",
+  "category": "site-building",
+  "audience": "builders",
+  "tags": [
+    "site building"
+  ],
+  "metaTitle": "Replace with your title | Kejsan Coku",
+  "metaDescription": "Summarize the specific value and scope without unsupported promises.",
+  "focusKeyword": "",
+  "canonicalUrl": null,
+  "lastReviewedAt": null,
+  "reviewedBy": null,
+  "status": "draft",
+  "published": false,
+  "scheduledFor": null,
+  "relatedPostSlugs": [],
+  "sections": [],
+  "contentBlocks": [
+    {
+      "id": "introduction",
+      "type": "text",
+      "title": "Answer the reader's question first",
+      "paragraphs": [
+        "Replace with a concrete situation, a direct answer and the scope of the article. Give the reader a reason to continue.",
+        "Place sourcing beside a claim. For example: informative images need text that conveys their purpose, as explained in the [W3C WAI Images Tutorial](https://www.w3.org/WAI/tutorials/images/). Replace this example with sources relevant to your actual topic."
+      ]
+    },
+    {
+      "id": "key-takeaway",
+      "type": "alert",
+      "title": "The useful takeaway",
+      "tone": "info",
+      "icon": "spark",
+      "body": "Replace with a specific insight the reader can use immediately, including any limitation that changes the decision."
+    },
+    {
+      "id": "visual-example",
+      "type": "image",
+      "src": "/placeholder.svg",
+      "alt": "Template placeholder; replace with an informative description of the approved image",
+      "caption": "Format example only. Replace with a relevant screenshot, annotated example, original diagram or another useful graphic. Explain what the reader should notice.",
+      "source": "Replace with verified creator/owner credit and source link where applicable. Identify conceptual illustrations accurately. Remove if no approved asset is available."
+    },
+    {
+      "id": "worked-example",
+      "type": "text",
+      "title": "Show how it works in practice",
+      "paragraphs": [
+        "Walk through a concrete example: the initial situation, action taken, observable result and what that result does or does not establish. Use supplied experience or a clearly labeled hypothetical example.",
+        "Explain the visual above and connect it to the reader's own decision. Do not use a graphic as a substitute for reasoning."
+      ],
+      "highlight": "Use this area for an original takeaway. Attribute and verify any direct quotation instead of inventing one."
+    },
+    {
+      "id": "options",
+      "type": "comparisonTable",
+      "title": "Compare the choices that matter",
+      "columns": [
+        "Best fit",
+        "Tradeoff",
+        "What to verify"
+      ],
+      "rows": [
+        {
+          "label": "Approach A",
+          "cells": [
+            "Replace with a specific use case",
+            "Replace with a meaningful limitation",
+            "Link the relevant evidence or check"
+          ]
+        },
+        {
+          "label": "Approach B",
+          "cells": [
+            "Replace with a different use case",
+            "Explain the cost or effort involved",
+            "Link the relevant evidence or check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practical-steps",
+      "type": "processSteps",
+      "title": "Turn the explanation into a repeatable process",
+      "items": [
+        {
+          "title": "Establish the starting point",
+          "body": "Describe what to inspect or collect, with an example of the expected input."
+        },
+        {
+          "title": "Make one meaningful change",
+          "body": "Explain the action, why it helps and how to recognize a common mistake."
+        },
+        {
+          "title": "Verify the outcome",
+          "body": "Define a concrete check and what to do if the result differs from the expectation."
+        }
+      ],
+      "tip": "Replace with a useful shortcut or edge case supported by the actual workflow."
+    },
+    {
+      "id": "data-example",
+      "type": "chart",
+      "title": "Illustrative format only: replace with verified data or remove",
+      "chartType": "bar",
+      "body": "The numbers below are synthetic examples, not measured findings. A real chart must explain the takeaway, units, reporting period, scope and limitations.",
+      "source": "ILLUSTRATIVE DATA ONLY. Replace with the original dataset link, reporting period and method. Otherwise remove.",
+      "items": [
+        {
+          "label": "Example category A",
+          "value": 2,
+          "suffix": " units",
+          "color": "navy"
+        },
+        {
+          "label": "Example category B",
+          "value": 4,
+          "suffix": " units",
+          "color": "teal"
+        }
+      ]
+    },
+    {
+      "id": "evidence-metrics",
+      "type": "metricGrid",
+      "title": "Illustrative metric format: replace with verified measures or remove",
+      "source": "ILLUSTRATIVE DATA ONLY. A real metric needs its original source, period, scope and method.",
+      "items": [
+        {
+          "value": "2 units",
+          "label": "Synthetic example only",
+          "caption": "Replace with a verified measure and its context, or delete this block."
+        }
+      ]
+    },
+    {
+      "id": "common-situations",
+      "type": "cardGrid",
+      "title": "Help readers recognize their situation",
+      "items": [
+        {
+          "title": "When this approach helps",
+          "body": "Give a concrete situation, practical example and the reason this approach fits."
+        },
+        {
+          "title": "When to choose another approach",
+          "body": "Explain a real limitation and the alternative action it suggests."
+        }
+      ]
+    },
+    {
+      "id": "action-checklist",
+      "type": "checklist",
+      "title": "A checklist readers can actually use",
+      "items": [
+        "Replace with an observable check, rather than a vague instruction to optimize or improve.",
+        "Include how to verify success and what evidence to retain.",
+        "Keep the checks specific to the article's problem."
+      ]
+    },
+    {
+      "id": "sources-and-method",
+      "type": "sourceNote",
+      "title": "Sources and evidence",
+      "body": "Example source: [W3C WAI Images Tutorial](https://www.w3.org/WAI/tutorials/images/) supports the introductory alt-text example; accessed 2026-10-20. Replace with the actual sources used, claims supported and real access dates. State measurement methods, reporting periods and limitations."
+    },
+    {
+      "id": "next-step",
+      "type": "cta",
+      "title": "Give the reader one useful next step",
+      "body": "Replace with an action that follows naturally from the article. Verify the destination exists.",
+      "buttonText": "Explore the apps",
+      "url": "/apps"
+    }
+  ],
+  "sidebarBlocks": [
+    {
+      "id": "reading-note",
+      "type": "sourceNote",
+      "title": "Scope and limitations",
+      "body": "Optional: use the sidebar for a short definition, evidence limitation or related resource. Keep the essential answer and sources in the main article. Omit this block if it adds no value."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Replace with a real follow-up question the article has not already answered",
+      "answer": "Give a concise, useful answer and cite a source where needed. Remove FAQs that merely repeat the body."
+    }
+  ]
+}

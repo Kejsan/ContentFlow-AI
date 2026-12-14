@@ -1,0 +1,257 @@
+{
+  "posts": [
+    {
+      "title": "Shembull: Importimi i makinave elektrike në Shqipëri në 2026",
+      "slug": "importimi-i-makinave-elektrike-ne-shqiperi-2026",
+      "excerpt": "Udhëzues praktik me rregulla, përfitime fiskale, hapa importi, dokumente, të dhëna tregu dhe pyetje të shpeshta.",
+      "author": "Redaksia Makina Elektrike",
+      "date": "2026-05-25",
+      "readTime": "8 minuta lexim",
+      "imageUrl": "https://example.com/ev-albania.webp",
+      "metaTitle": "Importimi i makinave elektrike në Shqipëri në 2026 | Makina Elektrike",
+      "metaDescription": "Mësoni rregullat, taksat, përfitimet, dokumentet dhe hapat për importimin e një makine elektrike në Shqipëri.",
+      "focusKeyword": "import makina elektrike Shqipëri",
+      "canonicalUrl": "",
+      "metaRobots": "index, follow",
+      "status": "draft",
+      "published": false,
+      "scheduledFor": null,
+      "tags": [
+        "EV guide",
+        "import",
+        "Shqiperi"
+      ],
+      "sections": [],
+      "contentBlocks": [
+        {
+          "id": "good-news",
+          "type": "alert",
+          "tone": "success",
+          "icon": "check",
+          "title": "Lajm i mirë për blerësit EV",
+          "body": "Shqipëria vazhdon të ofrojë trajtim fiskal të favorshëm për importin e automjeteve elektrike. Verifikoni gjithmonë burimet zyrtare përpara blerjes."
+        },
+        {
+          "id": "big-picture",
+          "type": "text",
+          "icon": "spark",
+          "title": "Pamja e përgjithshme: Shqipëria po elektrifikohet",
+          "paragraphs": [
+            "Përshkruani trendin kryesor, pse ka rëndësi për blerësit dhe si lidhet me tregun vendas.",
+            "Shtoni kontekst praktik për familjet, bizneset dhe importuesit."
+          ]
+        },
+        {
+          "id": "market-stats",
+          "type": "metricGrid",
+          "title": "Të dhënat kryesore",
+          "source": "Vendosni burimet: DPSHTRR, ministri, operatorë karikimi",
+          "items": [
+            {
+              "value": "12,700+",
+              "label": "EV në qarkullim",
+              "caption": "Shembull, zëvendësojeni me të dhëna reale",
+              "icon": "car"
+            },
+            {
+              "value": "2,689",
+              "label": "Regjistrime të reja",
+              "caption": "Shembull",
+              "icon": "chart"
+            },
+            {
+              "value": "450+",
+              "label": "Pika karikimi",
+              "caption": "Publike dhe private",
+              "icon": "plug"
+            },
+            {
+              "value": "2030",
+              "label": "Objektiv afatmesëm",
+              "caption": "Përshkruani objektivin",
+              "icon": "target"
+            }
+          ]
+        },
+        {
+          "id": "benefits",
+          "type": "cardGrid",
+          "tone": "success",
+          "icon": "benefits",
+          "title": "Përfitimet kryesore",
+          "items": [
+            {
+              "title": "TVSH / taksa",
+              "body": "Shpjegoni trajtimin fiskal aktual.",
+              "icon": "tax"
+            },
+            {
+              "title": "Regjistrimi",
+              "body": "Shpjegoni koston/procesin e regjistrimit.",
+              "icon": "document"
+            },
+            {
+              "title": "Kosto përdorimi",
+              "body": "Shpjegoni kursimet në karikim dhe mirëmbajtje.",
+              "icon": "cost"
+            }
+          ]
+        },
+        {
+          "id": "import-steps",
+          "type": "processSteps",
+          "icon": "timeline",
+          "title": "Hapat e importimit",
+          "tip": "Punoni me një broker doganor ose partner lokal për ta përshpejtuar procesin.",
+          "items": [
+            {
+              "title": "Blerja jashtë",
+              "body": "Zgjidhni automjetin dhe organizoni eksportin.",
+              "icon": "import"
+            },
+            {
+              "title": "Dokumentet",
+              "body": "Përgatitni faturën, certifikatat dhe dokumentet e pronësisë.",
+              "icon": "document"
+            },
+            {
+              "title": "Doganimi",
+              "body": "Dorëzoni dosjen në pikën hyrëse.",
+              "icon": "shield"
+            },
+            {
+              "title": "Tarifat",
+              "body": "Verifikoni tarifat administrative.",
+              "icon": "cost"
+            },
+            {
+              "title": "Regjistrimi",
+              "body": "Merrni targat dhe nisni përdorimin.",
+              "icon": "car"
+            }
+          ]
+        },
+        {
+          "id": "trend-chart",
+          "type": "chart",
+          "title": "Shembull grafiku: rritja e regjistrimeve EV",
+          "source": "Vendosni burimin real",
+          "items": [
+            {
+              "label": "2023",
+              "value": 1000
+            },
+            {
+              "label": "2024",
+              "value": 1600
+            },
+            {
+              "label": "2025",
+              "value": 2600
+            }
+          ]
+        },
+        {
+          "id": "disclaimer",
+          "type": "sourceNote",
+          "tone": "info",
+          "icon": "alert",
+          "title": "Shënim",
+          "body": "Rregullat dhe incentivat mund të ndryshojnë. Kontrolloni burimet zyrtare dhe këshillohuni me ekspertë përpara importit."
+        }
+      ],
+      "sidebarBlocks": [
+        {
+          "id": "why-now",
+          "type": "cta",
+          "tone": "success",
+          "icon": "zap",
+          "title": "Pse të importoni një EV tani?",
+          "items": [
+            "Taksa më të ulëta",
+            "Kosto më të ulëta përdorimi",
+            "Investim më i qëndrueshëm"
+          ],
+          "buttonText": "Shiko EV për shitje",
+          "url": "/models"
+        },
+        {
+          "id": "latest-update",
+          "type": "sourceNote",
+          "tone": "neutral",
+          "icon": "update",
+          "title": "Përditësimi i fundit",
+          "body": "Përmblidhni ndryshimin më të fundit dhe vendosni datën konkrete."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "A marrin EV-të e përdorura të njëjtin trajtim?",
+          "answer": "Jepni përgjigje të shkurtër dhe burimin zyrtar."
+        },
+        {
+          "question": "A kualifikohen plug-in hybrid?",
+          "answer": "Shpjegoni dallimin mes BEV dhe PHEV."
+        }
+      ],
+      "translations": {
+        "en": {
+          "status": "draft",
+          "title": "Example: Importing electric cars to Albania in 2026",
+          "excerpt": "A practical guide covering rules, fiscal benefits, import steps, documents, market data, and frequently asked questions.",
+          "metaTitle": "Importing electric cars to Albania in 2026 | Makina Elektrike",
+          "metaDescription": "Learn the rules, taxes, incentives, documents, and steps for importing an electric car to Albania.",
+          "focusKeyword": "import electric cars Albania",
+          "canonicalUrl": "",
+          "metaRobots": "index, follow",
+          "sections": [],
+          "contentBlocks": [
+            {
+              "id": "en-summary",
+              "type": "text",
+              "title": "English article content",
+              "paragraphs": [
+                "Add the full English version here, using the same rich contentBlocks structure as the Albanian version."
+              ]
+            }
+          ],
+          "sidebarBlocks": [],
+          "faqs": [
+            {
+              "question": "Do used EVs receive the same treatment?",
+              "answer": "Add a concise answer and cite the official source."
+            }
+          ]
+        },
+        "it": {
+          "status": "draft",
+          "title": "Esempio: Importare auto elettriche in Albania nel 2026",
+          "excerpt": "Una guida pratica con regole, benefici fiscali, passaggi di importazione, documenti, dati di mercato e domande frequenti.",
+          "metaTitle": "Importare auto elettriche in Albania nel 2026 | Makina Elektrike",
+          "metaDescription": "Scopri regole, tasse, incentivi, documenti e passaggi per importare un auto elettrica in Albania.",
+          "focusKeyword": "importare auto elettriche Albania",
+          "canonicalUrl": "",
+          "metaRobots": "index, follow",
+          "sections": [],
+          "contentBlocks": [
+            {
+              "id": "it-summary",
+              "type": "text",
+              "title": "Contenuto articolo in italiano",
+              "paragraphs": [
+                "Aggiungi qui la versione italiana completa, usando la stessa struttura rich contentBlocks della versione albanese."
+              ]
+            }
+          ],
+          "sidebarBlocks": [],
+          "faqs": [
+            {
+              "question": "Le EV usate ricevono lo stesso trattamento?",
+              "answer": "Aggiungi una risposta breve e cita la fonte ufficiale."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

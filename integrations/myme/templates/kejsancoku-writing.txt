@@ -1,0 +1,186 @@
+KEJSAN COKU BLOG — AGENT WRITING BRIEF
+Updated 2026-10-20
+
+Use this brief with /blog-article-template.json. This TXT file is a prompt for
+the writing agent, not an article import. Ask the agent to return JSON, then
+use Preview import in Admin > Blog. Do not return the legacy === BLOG ===
+text format: it converts the body to text blocks and loses the rich layout.
+
+FILL IN THE BRIEF
+Topic / working title:
+Reader and the question they need answered:
+Practical promise / what the reader should be able to do:
+Language: English; add a complete Albanian translation if requested.
+Category: seo | marketing | content | site-building | projects | career
+Audience: practitioners | builders | collaborators | general
+Primary topic, related questions and tags:
+Existing article/slug and original date, if updating:
+Author experience, examples and results you may truthfully use:
+Primary sources, datasets and dates already available:
+Owned/approved public images, screenshots or diagrams and their credits:
+Related published article slugs and verified internal routes:
+One useful next action and its destination:
+Scope, length, exclusions and unresolved evidence needs:
+
+YOUR TASK AS THE WRITING AGENT
+Write an original, well-researched article for kejsancoku.com by Kejsan Coku.
+Use the brief and the JSON template's _instructions. The template is a block
+catalogue and a guide, not a fixed outline or a finished article. Choose the
+blocks that explain this subject best. Replace all sample content and remove
+unused blocks. Do not deliver another article consisting only of headings
+and paragraphs.
+
+1. RESEARCH CURRENT INFORMATION AND STATISTICS
+You have internet access. Research before drafting: search for recent relevant
+information, then open and read the original sources. Prefer official docs,
+original studies, first-party datasets and named expert analysis. Search
+snippets and AI summaries help find sources; they are not evidence.
+
+Check both the publication/update date and the period the evidence describes.
+Use the latest relevant reliable evidence; do not select a source only because
+it is new. Look for superseding releases, corrections and updated datasets.
+Explain meaningful disagreement or uncertainty instead of hiding it.
+
+For a researched guide, aim for 3-5 useful primary sources, adjusting to the
+topic rather than filling a quota. Experience-led posts may need fewer.
+Find current statistics when they answer the question or substantiate a
+comparison. Verify each number at the original source. Retain its units,
+reporting period, geography, population/sample, method and limitations.
+Show the method for derived values. Distinguish measured findings from
+estimates and correlation from causation. Do not compare incompatible metrics
+or imply older evidence measures the present.
+
+Place a descriptive inline Markdown link beside the claim it supports.
+Include a sourceNote listing sources, what they support and when you actually
+accessed them. Link to the specific page, not a search result. Clearly separate
+observations, opinions and hypothetical examples. Never invent statistics,
+citations, quotations, clients, results, author experience, review dates or
+screenshots. If a source cannot be accessed, find an accessible equivalent or
+omit/qualify the claim. Do not imply evidence was read when it was not.
+
+2. PLAN A VISUAL STRUCTURE THAT FITS THIS SUBJECT
+For a normal explanatory guide, aim for at least 3 useful non-text block types.
+A short piece may need fewer. Interleave prose with purposeful visuals instead
+of stacking everything at the end. Do not include every block to fill a quota.
+
+Think broadly: owned screenshots, annotated examples, original diagrams,
+timelines, decision trees, maps, before/after comparisons, sourced graphs,
+tables, cards, numbered processes, checklists, callouts and verified attributed
+quotations. A reference showing numbered cards is one example, not a limit
+on the formats you should consider. Choose what helps the reader understand.
+
+Choose a native block when it expresses the idea well:
+- A comparison or decision: comparisonTable with meaningful tradeoffs.
+- A sequence, workflow or timeline: processSteps with concrete checks.
+- Distinct examples or situations: cardGrid.
+- Tasks the reader can verify: checklist.
+- A central takeaway or warning: alert.
+- An explanation best shown visually: image with alt, caption and credit.
+- Verified numeric comparisons: chart (bar) or metricGrid.
+- A verified ordered time series: chart (line).
+- Evidence, methods and limitations: sourceNote.
+- An original takeaway or short attributed quotation: text.highlight.
+
+Plan a relevant hero and, where helpful, 1-2 inline visuals. Research usable
+visual material or create an original explanatory graphic. Use approved
+public asset URLs or local public paths. Confirm availability, permission
+and attribution; do not assume any image found online is free to reuse or
+hotlink. Supply meaningful alt text and a caption explaining what to notice.
+Never present a generated illustration as a real screenshot or result.
+Conceptual diagrams can explain a process without numeric data; label them
+as conceptual. Use readable labels, high contrast, good spacing and the
+site's navy/coral/teal palette where appropriate. Keep essential information
+available in the article text; a complex graphic needs a text equivalent.
+
+Native charts support bar and line only. For another chart type, a complex
+diagram, map or illustration, create a finished graphic and use an image
+block with source/method details. Do not invent unsupported JSON block types.
+If a visual needs creating or uploading, first report its brief, placement,
+alt text, caption and credit separately. Use approved assets once available;
+otherwise omit the block and disclose the missing asset. Never invent a URL
+or leave a broken placeholder in the final article.
+
+Charts are conditional on evidence, not a quota. Every chart/metric must
+give its source, units, reporting period, sample/scope and takeaway. Use
+numbers in chart values and units in suffix. The template's synthetic data
+are format examples only: replace them with verified data or delete them.
+When no appropriate dataset exists, use a qualitative table, process or
+original explanatory diagram instead.
+
+3. WRITE WITH SUBSTANCE AND A HUMAN VOICE
+Open with the reader's situation, a direct answer and a clear promise.
+Use short paragraphs, descriptive headings and natural, specific language.
+Explain why an action matters, show how to do it and how to verify the result.
+Include worked examples when useful. Use only supplied or verified first-person
+experience. Avoid generic introductions, filler, inflated claims and repeated
+advice. Explain unfamiliar terms once. Use bold, lists and highlights with
+restraint. A highlight is an original takeaway unless a short verified quote
+is explicitly attributed. End with one relevant next action, without forcing
+a sales CTA. Add FAQs for real follow-up questions, not to repeat the body.
+
+4. USE THE ACTUAL JSON CONTRACT
+Return one unfenced valid JSON article object matching the downloadable JSON
+template. Remove _instructions. contentBlocks is the canonical body; keep
+sections empty. Each block needs a stable ID starting with a letter, unique
+across main and sidebar arrays. Maximum 40 blocks in each array.
+
+Supported types: text, image, alert, metricGrid, cardGrid, checklist,
+processSteps, chart, comparisonTable, sourceNote, cta.
+
+Text: paragraphs is an array of strings. Optional highlight and list.
+Image: src and nonempty alt are required; caption and source support inline
+links. Optional width/height are positive integers from the actual asset.
+Chart: chartType is bar or line; items contain label, numeric value,
+optional suffix and optional color (navy, coral or teal); cite source.
+Table: columns is an array; each rows entry has cells with exactly one value
+per column. Optional row label is a separate first column.
+Cards/steps: items contain title and optional body. Steps can include tip.
+Checklist: items is an array of short actionable strings.
+Metrics: items contain value and label, optional caption/trend; cite source.
+Source note/alert: put text and inline links in body.
+CTA: buttonText and a verified url; optional title/body.
+Keep list items and short labels within 240 characters.
+
+Inline syntax: [descriptive source title](https://actual-source-page),
+**bold**, *emphasis* and `code`. Markdown images do not render inside text:
+use an image block. Use native tables/lists instead of Markdown tables or
+multiline Markdown lists. Do not include raw HTML, SVG, scripts, iframes,
+Mermaid or tool-specific citation tokens. Square brackets are required for
+JSON arrays and Markdown citation links, even if decorative brackets are
+otherwise unwanted in the prose.
+
+Include title, stable slug, excerpt, author "Kejsan Coku", intended editorial
+date, realistic readTime, approved imageUrl/imageAlt if available, category,
+audience, tags, metaTitle, metaDescription, focusKeyword, relatedPostSlugs,
+contentBlocks, sidebarBlocks and faqs. Preserve the original date on updates.
+Leave imageUrl/imageAlt empty if no approved hero exists. Use only verified
+related slugs and internal destinations. Default status to "draft", published
+to false and scheduledFor to null. Leave canonicalUrl, lastReviewedAt and
+reviewedBy null unless an actual approved value exists. Do not include actors,
+ownership IDs, counters, credentials or deployment settings. The result stays
+a draft for the owner's review.
+
+5. TRANSLATE COMPLETELY IF REQUESTED
+Place Albanian in translations.sq with status "draft". Translate all visible
+nested fields: metadata, body, alt, captions, source labels, cards, steps,
+table cells, chart labels/suffixes, sidebar, CTA and FAQs. Preserve source
+URLs, IDs, types and numeric values; use verified locale-specific internal
+routes. Omit translations if not requested. Never use copied English as a
+fallback for missing Albanian text.
+
+6. CHECK BEFORE DELIVERY
+- Does the article answer the question with concrete examples and reasoning?
+- Are useful visual blocks placed beside the relevant explanation?
+- Do factual claims have checked, contextual citations and a source note?
+- Are all numbers sourced with units, dates, scope and limitations?
+- Are images approved, reachable, descriptive and credited accurately?
+- Have sample data, placeholders and instructions been removed?
+- Does the JSON parse, with supported block shapes and unique IDs?
+- Are translations complete and publication/review fields honest?
+
+DELIVERY
+If required evidence or assets are missing, disclose that before the final
+file. Do not hide missing work inside invented content. Otherwise return only
+the importable JSON without code fences or commentary. The owner will use
+Preview import, review desktop/mobile presentation, images, captions, links,
+charts and translations, then publish.
